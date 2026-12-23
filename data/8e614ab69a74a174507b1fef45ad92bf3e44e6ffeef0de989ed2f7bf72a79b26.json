@@ -1,0 +1,87 @@
+{
+ "client": "Client de démonstration (TEST)",
+ "maj": "2026-12-23T16:10:00+01:00",
+ "dossiers": [
+  {
+   "dossier": "TEST-001",
+   "entite": "DEMO",
+   "marchandise": "Marchandise d'exemple A",
+   "compagnie": "Armateur exemple",
+   "navire": "NAVIRE EXEMPLE",
+   "bl": "BLTEST0001",
+   "tcs": [
+    {
+     "num": "TEST0000001",
+     "type": "40"
+    }
+   ],
+   "eta": "2026-12-18",
+   "etapes": {
+    "prealerte": "2026-12-02",
+    "arrivee": "2026-12-18",
+    "bad": "2026-12-21",
+    "declaration": "2026-12-22"
+   }
+  },
+  {
+   "dossier": "TEST-002",
+   "entite": "DEMO",
+   "marchandise": "Marchandise d'exemple B",
+   "compagnie": "Armateur exemple",
+   "navire": "NAVIRE EXEMPLE II",
+   "bl": "BLTEST0002",
+   "tcs": [
+    {
+     "num": "TEST0000002",
+     "type": "40"
+    }
+   ],
+   "eta": "2026-12-08",
+   "etapes": {
+    "prealerte": "2026-11-25",
+    "arrivee": "2026-12-08",
+    "bad": "2026-12-10",
+    "dom": "2026-12-11",
+    "declaration": "2026-12-12",
+    "liquidation": "2026-12-15",
+    "visite": "2026-12-17"
+   }
+  },
+  {
+   "dossier": "TEST-003",
+   "entite": "DEMO",
+   "marchandise": "Marchandise d'exemple C",
+   "tcs": [],
+   "etapes": {
+    "prealerte": "2026-12-20"
+   }
+  },
+  {
+   "dossier": "TEST-004",
+   "entite": "DEMO",
+   "marchandise": "Marchandise d'exemple D",
+   "compagnie": "Armateur exemple",
+   "navire": "NAVIRE EXEMPLE III",
+   "bl": "BLTEST0004",
+   "tcs": [
+    {
+     "num": "TEST0000004",
+     "type": "40"
+    }
+   ],
+   "eta": "2026-11-10",
+   "etapes": {
+    "prealerte": "2026-10-28",
+    "arrivee": "2026-11-10",
+    "bad": "2026-11-12",
+    "dom": "2026-11-13",
+    "declaration": "2026-11-14",
+    "liquidation": "2026-11-17",
+    "visite": "2026-11-18",
+    "bae": "2026-11-19",
+    "enlevement": "2026-11-20",
+    "livraison": "2026-11-21"
+   }
+  }
+ ]
+}
