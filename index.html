@@ -88,12 +88,12 @@ var DATA_BASE = "data/";
 var STG=["prealerte","arrivee","bad","dom","declaration","liquidation","visite","bae","enlevement","livraison"];
 var T={fr:{tag:"Suivi de vos dossiers",h1:"Suivre mes dossiers",sub:"Saisissez votre identifiant client et le code d’accès qui vous a été remis.",ld:"Identifiant client",lc:"Code d’accès",go:"Accéder",wait:"Recherche en cours…",nf:"Identifiant ou code incorrect. Vérifiez les informations ou contactez MSLA.",err:"Service momentanément indisponible. Réessayez plus tard.",
  q:"Dossier, BL ou conteneur",tb1:"En cours",tb2:"Livrés",cnt:" dossier(s)",none:"Aucun dossier ne correspond.",out:"Se déconnecter",
- goods:"Marchandise",ship:"Armateur / navire",bl:"BL",cont:"Conteneur(s)",arr:"Arrivée",arrp:"Arrivée prévue",ent:"Entité",trk:"Suivre le conteneur chez l’armateur",upd:"Dernière mise à jour : ",open:"Dossier ouvert",last:"Dernière étape : ",
+ goods:"Marchandise",ship:"Armateur / navire",bl:"BL",fact:"Facture(s) MSLA",cont:"Conteneur(s)",arr:"Arrivée",arrp:"Arrivée prévue",ent:"Entité",trk:"Suivre le conteneur chez l’armateur",upd:"Dernière mise à jour : ",open:"Dossier ouvert",last:"Dernière étape : ",
  foot:"Les étapes sont mises à jour par MSLA à chaque traitement de vos dossiers. La position du conteneur est fournie en direct par l’armateur. Contact : info@msla.dz | \u200E+213 20 411 660\u200E",
  st:{prealerte:"Préalerte reçue",arrivee:"Arrivée du navire",bad:"Bon à délivrer (BAD)",dom:"Domiciliation bancaire",declaration:"Déclaration en douane",liquidation:"Liquidation et paiement des droits",visite:"Visite douane",bae:"Bon à enlever (BAE)",enlevement:"Enlèvement du conteneur",livraison:"Livraison"}},
 ar:{tag:"تتبع ملفاتكم",h1:"تتبع ملفاتي",sub:"أدخلوا معرّف الزبون ورمز الدخول الذي سُلّم إليكم.",ld:"معرّف الزبون",lc:"رمز الدخول",go:"دخول",wait:"جارٍ البحث…",nf:"المعرّف أو الرمز غير صحيح. تحققوا من المعلومات أو اتصلوا بـ MSLA.",err:"الخدمة غير متاحة مؤقتًا. أعيدوا المحاولة لاحقًا.",
  q:"الملف أو BL أو الحاوية",tb1:"قيد المعالجة",tb2:"تم تسليمها",cnt:" ملف",none:"لا يوجد ملف مطابق.",out:"خروج",
- goods:"البضاعة",ship:"الناقل / السفينة",bl:"وثيقة الشحن (BL)",cont:"الحاويات",arr:"الوصول",arrp:"الوصول المتوقع",ent:"الكيان",trk:"تتبع الحاوية لدى الناقل",upd:"آخر تحديث: ",open:"ملف مفتوح",last:"آخر مرحلة: ",
+ goods:"البضاعة",ship:"الناقل / السفينة",bl:"وثيقة الشحن (BL)",fact:"فاتورة (فواتير) MSLA",cont:"الحاويات",arr:"الوصول",arrp:"الوصول المتوقع",ent:"الكيان",trk:"تتبع الحاوية لدى الناقل",upd:"آخر تحديث: ",open:"ملف مفتوح",last:"آخر مرحلة: ",
  foot:"تُحدَّث المراحل من طرف MSLA عند كل معالجة لملفاتكم. موقع الحاوية يوفره الناقل مباشرة. للتواصل: info@msla.dz | \u200E+213 20 411 660\u200E",
  st:{prealerte:"استلام الإشعار المسبق",arrivee:"وصول السفينة",bad:"إذن التسليم (BAD)",dom:"التوطين البنكي",declaration:"التصريح الجمركي",liquidation:"التصفية وسداد الحقوق",visite:"المعاينة الجمركية",bae:"إذن الرفع (BAE)",enlevement:"رفع الحاوية",livraison:"التسليم"}}};
 var L="fr",cur=null,filt="",tab=0;
@@ -114,13 +114,13 @@ function card(o,open){var t=T[L],e=o.etapes||{},ls=lastStage(o);
  var bd=el("span","b");var bb=el("span","bd"+(ls?"":" n0"),ls?t.st[ls]:t.open);bd.appendChild(bb);sm.appendChild(bd);
  sm.appendChild(el("span","g",(o.marchandise||"")+(o.eta||e.arrivee?" | "+(e.arrivee?t.arr:t.arrp)+" "+fd(e.arrivee||o.eta):"")));d.appendChild(sm);
  var b=el("div","body");var dl=el("dl");
- row(dl,t.ent,o.entite);row(dl,t.ship,[o.compagnie,o.navire].filter(Boolean).join(" / "));row(dl,t.bl,o.bl);
+ row(dl,t.ent,o.entite);row(dl,t.ship,[o.compagnie,o.navire].filter(Boolean).join(" / "));row(dl,t.bl,o.bl);row(dl,t.fact,(o.factures||[]).join(", "));
  row(dl,t.cont,(o.tcs||[]).filter(function(x){return x.num}).map(function(x){return x.num+(x.type?" ("+x.type+")":"")}).join(", "));
  row(dl,e.arrivee?t.arr:t.arrp,fd(e.arrivee||o.eta));b.appendChild(dl);
  var ol=el("ol","st");STG.forEach(function(k){var li=el("li",e[k]?"on":"",t.st[k]);if(e[k])li.appendChild(el("small",0,fd(e[k])));ol.appendChild(li)});b.appendChild(ol);
  if(o.suivi&&/^https:\/\//.test(o.suivi.url||"")){var a=el("a","trk",t.trk+" ("+o.suivi.nom+")");a.href=o.suivi.url;a.target="_blank";a.rel="noopener";b.appendChild(a)}
  d.appendChild(b);return d}
-function match(o,q){if(!q)return true;q=q.toUpperCase();var h=[o.dossier,o.bl].concat((o.tcs||[]).map(function(x){return x.num})).join(" ").toUpperCase();return h.indexOf(q)>=0}
+function match(o,q){if(!q)return true;q=q.toUpperCase();var h=[o.dossier,o.bl].concat(o.factures||[]).concat((o.tcs||[]).map(function(x){return x.num})).join(" ").toUpperCase();return h.indexOf(q)>=0}
 function list(){var t=T[L],box=$("lst");box.textContent="";var all=cur.dossiers||[];var ds=all.filter(function(o){return (liv(o)?1:0)===tab&&match(o,filt)});
  document.querySelectorAll(".tabs button").forEach(function(b){var n=all.filter(function(o){return (liv(o)?1:0)===+b.dataset.t}).length;b.textContent=(+b.dataset.t?t.tb2:t.tb1)+" ("+n+")";b.setAttribute("aria-pressed",+b.dataset.t===tab)});
  if(!ds.length)box.appendChild(el("p","cnt",t.none));ds.forEach(function(o){box.appendChild(card(o,ds.length===1))});
